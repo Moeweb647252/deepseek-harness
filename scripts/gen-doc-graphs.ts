@@ -1055,6 +1055,14 @@ const SERVICE_ROLES: ServiceRole[] = [
     note: 'Providers prepare local children or execute external tasks; one activation manager owns both lifecycles. The delegation tool selects a backend, control tools deliver local follow-ups, and workflows await activation results.',
   },
   {
+    key: 'subagentCatalogCuration',
+    pkg: 'subagent-catalog-curation',
+    title: 'Subagent catalog curation',
+    mode: 'service',
+    consumers: ['client-ui-subagent-catalog-curation'],
+    note: 'Hides and relabels direct children in discovery surfaces through ignorable plugin records; catalog membership stays with the subagent catalog.',
+  },
+  {
     key: 'speechToText',
     pkg: 'experimental-speech-to-text',
     title: 'Experimental speech recognition providers',

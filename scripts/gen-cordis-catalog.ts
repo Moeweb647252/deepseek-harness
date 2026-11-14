@@ -158,6 +158,7 @@ export const SERVICE_PAGE: Record<string, string> = {
   remoteConfig: 'boot.md',
   subagentModelSelection: 'subagent.md',
   subagents: 'subagent.md',
+  subagentCatalogCuration: 'subagent.md',
   subprocess: 'subprocess.md',
   systemPrompt: 'system-prompt.md',
   jobs: 'jobs.md',

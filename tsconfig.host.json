@@ -63,6 +63,7 @@
   ],
   "references": [
     { "path": "./packages/boot/remote-config" },
+    { "path": "./packages/experimental/subagent-catalog-curation" },
     { "path": "./packages/experimental/im-bundle" },
     { "path": "./packages/experimental/im" },
     { "path": "./packages/experimental/im-connector" },
