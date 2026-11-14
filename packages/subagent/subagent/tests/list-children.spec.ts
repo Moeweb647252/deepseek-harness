@@ -25,6 +25,16 @@ import { startTestActivation } from './local-activation.ts'
 import { seedStoredSession } from './persistence-helpers.ts'
 import { TestSessionQuery } from './test-session-query.ts'
 import { brandString } from '@deepseek-ai/dsh-brand'
+import { z } from 'zod'
+import { resolveAgentPath } from '../src/list-children.ts'
+import type { SubagentCatalogOverlay } from '../src/catalog-overlay.ts'
+
+declare module '@deepseek-ai/dsh-session-projection/types' {
+  interface SessionProjectionMap {
+    /** Test stand-in for the display overlay an owner plugin registers. */
+    subagentCatalogOverlay: SubagentCatalogOverlay
+  }
+}
 
 type Script = ConstructorParameters<typeof MockAdapter>[0]
 
@@ -544,5 +554,60 @@ describe('SubagentRuntime.listDescendants', () => {
     })
     await expect(ctx.subagents.listDescendants(parent.id, controller.signal)).rejects.toMatchObject({ code: 'CANCELLED' })
     expect(observed.mock.calls.every(([, options]) => options?.signal === controller.signal)).toBe(true)
+  })
+})
+
+describe('catalog display overlay', () => {
+  /** Register an overlay projection whose view is fixed before the first observation. */
+  async function registerOverlay(ctx: Context, view: SubagentCatalogOverlay): Promise<void> {
+    await ctx.sessionProjections.register({
+      key: 'subagentCatalogOverlay',
+      stateSchema: z.object({}).strict(),
+      init: () => ({}),
+      apply: state => state,
+      wire: {
+        viewSchema: z.object({
+          hidden: z.array(z.string().transform(value => brandString<SessionId>(value))),
+          labels: z.record(z.string(), z.string()),
+        }),
+        view: () => view,
+      },
+      stateVersion: 1,
+    })
+  }
+
+  it('lists the overlay rows for discovery while membership reads keep every child', async () => {
+    const { ctx, parent } = await setup([])
+    const branch = await createLiveSession(ctx, { id: brandString<SessionId>('branch') })
+    const hidden = await createLiveSession(ctx, { id: brandString<SessionId>('hidden') })
+    const leaf = await createLiveSession(ctx, { id: brandString<SessionId>('leaf') })
+    await createLiveSession(ctx, { id: brandString<SessionId>('nested') })
+    catalog(parent.session, [child('branch'), child('hidden')])
+    catalog(branch, [child('leaf')])
+    catalog(hidden, [child('nested')])
+    await registerOverlay(ctx, {
+      hidden: [brandString<SessionId>('hidden')],
+      labels: { [brandString<SessionId>('branch')]: 'renamed branch' },
+    })
+
+    expect((await ctx.subagents.listDescendants(parent.id)).flatMap(entry => entry.kind === 'child'
+      ? [{ id: entry.id, label: entry.label, hasChildren: entry.hasChildren }] : []))
+      .toEqual([
+        { id: branch.id, label: 'renamed branch', hasChildren: true },
+        { id: leaf.id, label: 'leaf', hasChildren: false },
+      ])
+    expect((await listChildren(ctx, parent.id)).map(entry => entry.id)).toEqual([branch.id, hidden.id])
+  })
+
+  it('resolves the name of a hidden child because name resolution reads membership', async () => {
+    const { ctx, parent } = await setup([])
+    await createLiveSession(ctx, { id: brandString<SessionId>('hidden') })
+    parent.session.append('subagent/catalog', {
+      version: 3, childId: brandString<SessionId>('hidden'), childCreatedAt: 1, mode: 'continuable', label: 'hidden', name: 'quiet',
+    })
+    await registerOverlay(ctx, { hidden: [brandString<SessionId>('hidden')], labels: {} })
+
+    expect(await ctx.subagents.listDescendants(parent.id)).toEqual([])
+    expect(await resolveAgentPath(ctx, parent.id, 'quiet', testSignal)).toBe(brandString<SessionId>('hidden'))
   })
 })
