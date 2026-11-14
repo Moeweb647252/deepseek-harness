@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Retrait de sous-agents de la liste",
+    "description": "Retire un sous-agent du menu du catalogue en conservant sa session."
+  }
+}

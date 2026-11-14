@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gestión del catálogo de subagentes",
+    "description": "Quita un subagente de las listas de descubrimiento, o cámbiale el nombre en ellas, sin perder su sesión."
+  }
+}

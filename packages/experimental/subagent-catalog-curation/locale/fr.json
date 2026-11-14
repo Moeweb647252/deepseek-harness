@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Gestion du catalogue de sous-agents",
+    "description": "Retire un sous-agent des listes de découverte, ou renomme-le dans ces listes, en conservant sa session."
+  }
+}

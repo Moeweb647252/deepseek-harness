@@ -11,6 +11,7 @@ import {
 } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { SessionPanelActivityItem } from '@deepseek-ai/dsh-client-ui-session-panel/client'
 import type { TranslateNS } from '@deepseek-ai/dsh-client-ui-slots/client'
+import { discoverableCatalog } from './discoverable-catalog.ts'
 import type { NS } from './locales.ts'
 import type {} from '@deepseek-ai/dsh-token-meter/client'
 import css from './SubagentCatalog.module.css'
@@ -493,7 +494,9 @@ export function subagentActivities(
   const visited = new Set<SessionId>([sessionId])
 
   const visit = (parentSessionId: SessionId, ancestors: readonly string[]): void => {
-    const entries = projections[parentSessionId]?.values.subagentCatalog ?? []
+    const values = projections[parentSessionId]?.values
+    // Discovery surfaces list the display overlay's view; membership stays the catalog's.
+    const entries = discoverableCatalog(values ?? {}) ?? []
     for (const entry of entries) {
       if (visited.has(entry.id)) continue
       visited.add(entry.id)

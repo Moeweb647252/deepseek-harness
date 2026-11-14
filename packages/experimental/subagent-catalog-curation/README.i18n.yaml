@@ -1,0 +1,52 @@
+# Bilingual-pair consistency record for README.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write packages/experimental/subagent-catalog-curation/README.md
+/:
+  en: d59eb08b68051ba8
+  zh: 67a6de43ba6a56b4
+/deepseek-ai-dsh-subagent-catalog-curation:
+  en: 1bc4c2c90e803972
+  zh: 1cbcee86079bcd63
+/deepseek-ai-dsh-subagent-catalog-curation/summary:
+  en: a1c98db79af0d62c
+  zh: 6e375a112069ec02
+/deepseek-ai-dsh-subagent-catalog-curation/table-of-contents:
+  en: d152484eb41ac6b4
+  zh: b00dddf4c88f0a45
+/deepseek-ai-dsh-subagent-catalog-curation/use-this-package:
+  en: 925bfd4e4f175e8d
+  zh: 3d8b0ba3cc306674
+/deepseek-ai-dsh-subagent-catalog-curation/use-this-package/remote-methods:
+  en: c210818d0279778b
+  zh: b7cc6e11b78d5217
+/deepseek-ai-dsh-subagent-catalog-curation/use-this-package/what-changes-and-what-does-not:
+  en: 66dcd7beca1296f0
+  zh: 2c012c280694a713
+/deepseek-ai-dsh-subagent-catalog-curation/understand-the-implementation:
+  en: 71d79238586b2827
+  zh: 947b73fbcaf7413b
+/deepseek-ai-dsh-subagent-catalog-curation/further-exploration:
+  en: 3e424e4cc8f2bff7
+  zh: b006dd1a9f8ff826
+/deepseek-ai-dsh-subagent-catalog-curation/model-experience:
+  en: 215e7ba838619b7b
+  zh: a311da3843709f90
+/deepseek-ai-dsh-subagent-catalog-curation/model-experience/subagent-discovery-listing:
+  en: d4ede8ec5f1b940d
+  zh: 00fcd3149eb9f6b6
+/deepseek-ai-dsh-subagent-catalog-curation/model-experience/subagent-discovery-listing/what-the-model-sees:
+  en: cc54556c9f9ca072
+  zh: ba21e88ea7a6a018
+/deepseek-ai-dsh-subagent-catalog-curation/model-experience/subagent-discovery-listing/token-effect:
+  en: 4b4c754c86e511ab
+  zh: c910f4903120b7ca
+/deepseek-ai-dsh-subagent-catalog-curation/model-experience/subagent-discovery-listing/kv-cache-effect:
+  en: cf58a94aa9fccf26
+  zh: 36c37954bcc9e111
+/deepseek-ai-dsh-subagent-catalog-curation/known-limitations-and-deferred-work:
+  en: 8b590918150537f6
+  zh: 09480d940cd93d33
+/deepseek-ai-dsh-subagent-catalog-curation/known-limitations-and-deferred-work/dev-note:
+  en: e67f633dc6fe7773
+  zh: bd8a8936229e035e

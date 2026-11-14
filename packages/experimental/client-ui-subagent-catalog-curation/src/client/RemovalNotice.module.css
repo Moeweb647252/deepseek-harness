@@ -1,0 +1,11 @@
+/* Pinned above the scrolling tree inside the menu body. */
+.notice {
+  flex: none;
+  margin: 2px 2px 4px;
+  padding: 6px 8px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover-danger);
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 11px;
+  line-height: 16px;
+}
