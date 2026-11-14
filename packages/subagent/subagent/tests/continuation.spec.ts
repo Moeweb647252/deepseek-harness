@@ -5,6 +5,8 @@ import PersistedSessionDataService from '@deepseek-ai/dsh-session-data-persisted
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection'
 import { mountWorkingDirectoryFixture } from './working-directory-fixture.ts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
+import { z } from 'zod'
+import type { SubagentCatalogOverlay } from '../src/catalog-overlay.ts'
 import { mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -88,6 +90,13 @@ afterEach(async () => {
 })
 
 /** Boot the full continuable stack: loop, persistence, providers, and subagents. */
+declare module '@deepseek-ai/dsh-session-projection/types' {
+  interface SessionProjectionMap {
+    /** Test stand-in for the display overlay an owner plugin registers. */
+    subagentCatalogOverlay: SubagentCatalogOverlay
+  }
+}
+
 async function setupWith(
   adapter: LlmAdapter,
   options: { persistence?: boolean; sessionQuery?: boolean; maxActiveSubagents?: number } = {},
@@ -1889,6 +1898,52 @@ describe('target-only Queue residency routing', () => {
     expect(String(rejection)).not.toContain('send_message')
     await expect(ctx.subagents.sendMessage(parent, childId, message('continue'), { signal: testSignal }))
       .rejects.toMatchObject({ code: 'NOT_RESUMABLE' })
+  })
+
+  it('refuses a cold prompt to a child its creator catalog does not list', async () => {
+    const { ctx, parent } = await setup([])
+    const childId = brandString<SessionId>('child-outside-catalog')
+    const child = await ctx.agents.create({
+      sessionId: childId,
+      meta: { origin: 'subagent', parentSession: parent.id },
+      agentOptions: { provider: 'mock', model: 'mock' },
+      setup: (_childCtx, agent) => {
+        agent.session.append('subagent/descriptor', {
+          version: SUBAGENT_DESCRIPTOR_VERSION, mode: 'continuable', provider: 'spawn', label: 'unlisted',
+        })
+      },
+    })
+    await ctx.sessions.flush(child.agent.session)
+    await child.dispose()
+
+    await expect(queuePrompt(ctx, childId, message('continue')))
+      .rejects.toMatchObject({ code: 'UNAUTHORIZED', message: 'subagent is absent from its creator catalog' })
+  })
+
+  it('still delivers a cold prompt to a child that a display overlay hides, because authorization reads the catalog', async () => {
+    const { ctx, parent } = await setup([textResponse('first'), textResponse('after resume')])
+    const started = await ctx.subagents.startActivation({ ...startSpec(parent), delivery: 'parent' })
+    await waitNoActivation(ctx, started.childId)
+    await ctx.sessionProjections.register({
+      key: 'subagentCatalogOverlay',
+      stateSchema: z.object({}).strict(),
+      init: () => ({}),
+      apply: state => state,
+      wire: {
+        viewSchema: z.object({
+          hidden: z.array(z.string().transform(value => brandString<SessionId>(value))),
+          labels: z.record(z.string(), z.string()),
+        }),
+        view: () => ({ hidden: [started.childId], labels: {} }),
+      },
+      stateVersion: 1,
+    })
+    expect(await ctx.subagents.listDescendants(parent.id)).toEqual([])
+
+    expect(await queuePrompt(ctx, started.childId, message('continue please'))).toBeTypeOf('string')
+    await waitNoActivation(ctx, started.childId)
+    const loaded = await loadStoredSession(ctx.sessionPersistence, started.childId)
+    expect(userTexts(loaded.events)).toEqual(['child task', 'continue please'])
   })
 
   it('rejects a cold target whose persisted descriptor is corrupt as not resumable', async () => {
