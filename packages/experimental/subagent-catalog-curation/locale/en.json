@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Subagent catalog curation",
+    "description": "Remove a subagent from discovery lists, or rename it there, while keeping its session."
+  }
+}

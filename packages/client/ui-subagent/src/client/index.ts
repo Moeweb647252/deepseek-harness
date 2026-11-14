@@ -2,6 +2,7 @@
 import { createElement, type ReactNode } from 'react'
 import type { Context as ClientContext } from '@deepseek-ai/cordis'
 import type { SubagentAddress } from '@deepseek-ai/dsh-subagent/client'
+import type {} from '@deepseek-ai/dsh-subagent-catalog-curation/remote'
 import type { SessionId } from '@deepseek-ai/dsh-session/types'
 import type { ComposerChainProps } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import { IconAgentsOutlineRegular } from '@deepseek-ai/dsh-client-ui-primitives/client'
@@ -153,7 +154,13 @@ export function apply(ctx: ClientContext): void {
       key: 'subagents',
     }, SubagentActivityIcon),
   )
-  const rowActions: SubagentRowActionsInjected = { openChildAside }
+  // The curation Remote is optional; a row renders the hide control only where its overlay projection exists.
+  const hideChild = async (address: SubagentAddress): Promise<void> => {
+    const result = await ctx.remote.subagentCatalogCuration.setVisibility(
+      address.parentSessionId, address.childSessionId, true)
+    if (!result.ok) throw new Error(`subagent-catalog-curation: hiding ${address.childSessionId} was refused`)
+  }
+  const rowActions: SubagentRowActionsInjected = { openChildAside, hideChild }
   ctx.slots.inject(
     'conversation.session.panel.activity.item.actions',
     () => ctx.slots.register({

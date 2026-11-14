@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Remoção de subagentes da lista",
+    "description": "Remove um subagente do menu do catálogo, mantendo a sessão dele."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Verwaltung des Subagent-Katalogs",
+    "description": "Entfernt einen Subagenten aus den Auflistungen oder benennt ihn dort um, ohne seine Sitzung zu löschen."
+  }
+}
