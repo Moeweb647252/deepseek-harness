@@ -1,0 +1,19 @@
+# Bilingual-pair consistency record for 2026-11-14-subagent-catalog-discovery-overlay.md (docs/i18n/README.md): per heading
+# section, a hash of its English and Chinese blocks outside code blocks and generated regions.
+# After editing either side, bring the other along and re-record with:
+#   pnpm run verify-translation-pairing --write .agents/notes/implemented/architecture/2026-11-14-subagent-catalog-discovery-overlay.md
+/agent-note-subagent-catalog-discovery-overlay:
+  en: 375a9def20c5ed3a
+  zh: 62974ec672ddcd00
+/agent-note-subagent-catalog-discovery-overlay/problem:
+  en: 7c43bd7dc86696b8
+  zh: 41a1b3baed14694b
+/agent-note-subagent-catalog-discovery-overlay/decision:
+  en: 05e382198eea5218
+  zh: 9d98efcf8d2affe6
+/agent-note-subagent-catalog-discovery-overlay/alternatives-considered:
+  en: 2abed609541b6761
+  zh: 8c623f84a56332af
+/agent-note-subagent-catalog-discovery-overlay/consequences:
+  en: f68ef178f362bf9e
+  zh: d9050f4aab2bbff8
