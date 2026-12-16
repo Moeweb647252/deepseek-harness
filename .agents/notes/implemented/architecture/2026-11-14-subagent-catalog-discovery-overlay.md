@@ -6,7 +6,7 @@ English | [中文](2026-11-14-subagent-catalog-discovery-overlay.zh.md)
 
 ## Problem
 
-A parent that delegated many tasks lists every direct child for the lifetime of its log in the Session panel's subagent section and the `list_agents` result, with no way to stop seeing one or to rename it there. The [parent-owned catalog](2026-09-01-parent-owned-subagent-catalog.md) is also the membership check behind authorization, sibling-name reservation, and address resolution, so removing a row from it changes who may be addressed and which names are free. A new `subagent/catalog` event version for removal would additionally take a released persistence version number, which a maintainer of the same catalog can later assign to a different meaning.
+A parent that delegated many tasks lists every direct child for the lifetime of its log in the Session panel's subagent section and the `list_agents` result, with no way to stop seeing one or to rename it there. The [parent-owned catalog](../../archived/architecture/2026-09-01-parent-owned-subagent-catalog.md) is also the membership check behind authorization, sibling-name reservation, and address resolution, so removing a row from it changes who may be addressed and which names are free. A new `subagent/catalog` event version for removal would additionally take a released persistence version number, which a maintainer of the same catalog can later assign to a different meaning.
 
 ## Decision
 

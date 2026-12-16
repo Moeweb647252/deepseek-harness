@@ -59,6 +59,7 @@
   "references": [
     { "path": "./packages/computer-use/app-cast/tsconfig.client.json" },
     { "path": "./packages/client/ui-action-cards" },
+    { "path": "./packages/experimental/client-ui-subagent-catalog-curation" },
     { "path": "./packages/client/ui-creation-recommendations" },
     { "path": "./packages/experimental/client-ui-connectors/tsconfig.client.json" },
     { "path": "./packages/experimental/client-ui-exec-host/tsconfig.client.json" },

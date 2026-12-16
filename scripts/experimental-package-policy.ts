@@ -48,6 +48,7 @@ export const EXPERIMENTAL_PACKAGE_NAME_EXCEPTIONS: Readonly<Record<string, strin
   'packages/experimental/client-ui-slot-inspector': '@deepseek-ai/dsh-client-ui-slot-inspector',
   'packages/experimental/llm-mock': '@deepseek-ai/dsh-llm-mock',
   'packages/experimental/subagent-catalog-curation': '@deepseek-ai/dsh-subagent-catalog-curation',
+  'packages/experimental/client-ui-subagent-catalog-curation': '@deepseek-ai/dsh-client-ui-subagent-catalog-curation',
 } satisfies Record<`packages/experimental/${string}`, `@deepseek-ai/dsh-${string}`>
 
 /** Legacy npm namespace, allowed only in `LEGACY_PREFIXED_EXPERIMENTAL_PACKAGE_DIRECTORIES`. */
@@ -131,6 +132,7 @@ export function experimentalPackageRecordNamespace(name: string): string | undef
 /** Experimental packages excluded from public releases and npm baselines. */
 export const PRIVATE_EXPERIMENTAL_PACKAGE_DIRECTORIES: readonly string[] = [
   'packages/experimental/subagent-catalog-curation',
+  'packages/experimental/client-ui-subagent-catalog-curation',
 ]
 
 /**
