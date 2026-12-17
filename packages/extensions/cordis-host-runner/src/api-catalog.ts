@@ -5342,6 +5342,27 @@ export const SERVICE_API: readonly ServiceApiEntry[] = [
     ],
   },
   {
+    key: 'subagentCatalogCuration',
+    summary: 'Owner-side catalog curation.',
+    description: 'Owner-side catalog curation. The overlay never changes catalog membership: authorization, name reservation, and address resolution keep reading the unmodified `subagentCatalog`, so a hidden child still receives messages by identity or name and keeps its reserved name. Hiding and relabeling only change what discovery surfaces list.',
+    methods: [
+      {
+        signature: '@Remote setVisibility(agent: Agent, childSessionId: SessionId, hidden: boolean): { readonly changed: boolean }',
+        description: 'Hide or show one direct child in its parent\'s discovery surfaces without deleting, interrupting, or unlisting the child Session. Repeated, racing, and inapplicable calls converge: hiding an identity the catalog does not list, hiding a hidden child, and showing a visible child append nothing.',
+        parameters: [{ name: 'agent', description: 'live Agent of the durable parent whose catalog lists the child.' }, { name: 'childSessionId', description: 'direct-child Session identity.' }, { name: 'hidden', description: '`true` to hide, `false` to show again.' }],
+        returns: 'whether a record was appended.',
+        throws: ['{RemoteError} `subagent-catalog-curation/child-running` when hiding a child that is inside a turn, otherwise `gateway/internal` when the record cannot be appended.'],
+      },
+      {
+        signature: '@Remote setLabel(agent: Agent, childSessionId: SessionId, label: string | null): { readonly changed: boolean }',
+        description: 'Replace or clear the display label of one direct child. The label appears in model-visible `list_agents` output, so it is one trimmed printable line of at most 80 characters.',
+        parameters: [{ name: 'agent', description: 'live Agent of the durable parent whose catalog lists the child.' }, { name: 'childSessionId', description: 'direct-child Session identity.' }, { name: 'label', description: 'replacement label, or `null` to restore the creation label.' }],
+        returns: 'whether a record was appended; a label equal to the current one, or any label for an identity the catalog does not list, appends nothing.',
+        throws: ['{RemoteError} `gateway/bad-request` for an invalid label, otherwise `gateway/internal` when the record cannot be appended.'],
+      },
+    ],
+  },
+  {
     key: 'subagentModelSelection',
     summary: 'Host settings owner whose current value authorizes explicit child routes and names the default child route in every Session.',
     description: 'Host settings owner whose current value authorizes explicit child routes and names the default child route in every Session.',

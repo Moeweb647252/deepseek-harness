@@ -416,6 +416,46 @@ type SubagentDescendantListEntry = SubagentListEntry & {
 
 Generated from source by `scripts/gen-cordis-catalog.ts` (verified fresh by `pnpm run verify-cordis-catalog` in doc-sync; regenerate with `pnpm run gen-cordis-catalog`) — the language sides differ only in locale-specific paired document paths. Signature blocks use a `ts cordis-catalog` fence and keep the original source JSDoc; dispatch modes are defined in the [primer](../cordis-primer.zh.md#dispatch-modes), and the framework-inherited `ctx` API lives in [cordis-api/inherited.md](../cordis-api/inherited.md).
 
+<a id="ctxsubagentcatalogcuration--subagentcatalogcuration"></a>
+
+### `ctx.subagentCatalogCuration` — `SubagentCatalogCuration`
+
+Owner-side catalog curation. The overlay never changes catalog membership: authorization, name reservation, and address resolution keep reading the unmodified `subagentCatalog`, so a hidden child still receives messages by identity or name and keeps its reserved name. Hiding and relabeling only change what discovery surfaces list.
+
+```ts cordis-catalog
+/**
+ * Hide or show one direct child in its parent's discovery surfaces without
+ * deleting, interrupting, or unlisting the child Session. Repeated, racing,
+ * and inapplicable calls converge: hiding an identity the catalog does not
+ * list, hiding a hidden child, and showing a visible child append nothing.
+ * @param agent - live Agent of the durable parent whose catalog lists the child.
+ * @param childSessionId - direct-child Session identity.
+ * @param hidden - `true` to hide, `false` to show again.
+ * @returns whether a record was appended.
+ * @throws {RemoteError} `subagent-catalog-curation/child-running` when hiding a child that is inside a turn,
+ *   otherwise `gateway/internal` when the record cannot be appended.
+ */
+@Remote setVisibility(agent: Agent, childSessionId: SessionId, hidden: boolean): { readonly changed: boolean }
+
+/**
+ * Replace or clear the display label of one direct child. The label appears
+ * in model-visible `list_agents` output, so it is one trimmed printable line
+ * of at most 80 characters.
+ * @param agent - live Agent of the durable parent whose catalog lists the child.
+ * @param childSessionId - direct-child Session identity.
+ * @param label - replacement label, or `null` to restore the creation label.
+ * @returns whether a record was appended; a label equal to the current one, or
+ *   any label for an identity the catalog does not list, appends nothing.
+ * @throws {RemoteError} `gateway/bad-request` for an invalid label, otherwise `gateway/internal`
+ *   when the record cannot be appended.
+ */
+@Remote setLabel(agent: Agent, childSessionId: SessionId, label: string | null): { readonly changed: boolean }
+```
+
+Types: [Agent](core.zh.md) · [SessionId](core.zh.md)
+
+Source: [`packages/experimental/subagent-catalog-curation/src/index.ts`](../../packages/experimental/subagent-catalog-curation/src/index.ts)
+
 <a id="ctxsubagentmodelselection--subagentmodelselectionconfig"></a>
 
 ### `ctx.subagentModelSelection` — `SubagentModelSelectionConfig`
